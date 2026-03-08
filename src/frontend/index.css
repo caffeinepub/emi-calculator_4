@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fraunces - Display / Numbers */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Outfit - Body / UI */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Background: warm off-white stone */
+    --background: 0.972 0.008 75;
+    /* Foreground: deep slate */
+    --foreground: 0.22 0.018 255;
+
+    /* Card: pure white with slight warmth */
+    --card: 0.99 0.004 75;
+    --card-foreground: 0.22 0.018 255;
+
+    /* Popover */
+    --popover: 0.99 0.004 75;
+    --popover-foreground: 0.22 0.018 255;
+
+    /* Primary: deep teal */
+    --primary: 0.38 0.095 195;
+    --primary-foreground: 0.99 0.004 75;
+
+    /* Secondary: soft slate */
+    --secondary: 0.945 0.012 245;
+    --secondary-foreground: 0.28 0.02 255;
+
+    /* Muted */
+    --muted: 0.945 0.012 245;
+    --muted-foreground: 0.52 0.022 255;
+
+    /* Accent: teal light */
+    --accent: 0.92 0.04 190;
+    --accent-foreground: 0.25 0.065 195;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border & inputs */
+    --border: 0.88 0.016 245;
+    --input: 0.88 0.016 245;
+    --ring: 0.38 0.095 195;
+
+    /* Chart colors */
+    --chart-1: 0.38 0.095 195;
+    --chart-2: 0.72 0.065 75;
+    --chart-3: 0.6 0.13 155;
+    --chart-4: 0.55 0.12 30;
+    --chart-5: 0.7 0.1 250;
+
+    /* Sidebar (unused but required) */
+    --sidebar: 0.945 0.012 245;
+    --sidebar-foreground: 0.22 0.018 255;
+    --sidebar-primary: 0.38 0.095 195;
+    --sidebar-primary-foreground: 0.99 0.004 75;
+    --sidebar-accent: 0.92 0.04 190;
+    --sidebar-accent-foreground: 0.25 0.065 195;
+    --sidebar-border: 0.88 0.016 245;
+    --sidebar-ring: 0.38 0.095 195;
+
+    /* Custom EMI tokens */
+    --emi-principal: 0.38 0.095 195;
+    --emi-interest: 0.72 0.12 30;
+    --emi-surface: 0.96 0.018 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Focus visible */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Number inputs */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+  .font-body {
+    font-family: "Outfit", system-ui, sans-serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .emi-gradient-bar-principal {
+    background: oklch(var(--emi-principal));
+  }
+  .emi-gradient-bar-interest {
+    background: oklch(var(--emi-interest));
+  }
+}
